@@ -168,6 +168,10 @@ textarea:focus{outline:2px solid var(--acc)}
 .scan{height:6px;background:#F1ECE6;border-radius:999px;margin-top:12px;overflow:hidden}
 .scan i{display:block;height:100%;width:40%;background:var(--acc);border-radius:999px;animation:scn 1s ease-in-out infinite alternate}
 @keyframes scn{from{margin-left:0}to{margin-left:60%}}
+.sel{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#F6E6DD;color:var(--acc);border-radius:999px;padding:6px 6px 6px 12px;font-size:13px;font-weight:700}
+.chip button{border:0;background:var(--acc);color:#fff;width:20px;height:20px;border-radius:999px;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .demo{color:var(--mut)}
 </style>
 <div id="app"></div>
@@ -423,18 +427,30 @@ function viewTeslim(){
   var guv = "";
   return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
 }
+var YET = [
+ ["Dijital pazarlama",[["Instagram yönetimi","sosyal"],["TikTok içerik üretimi","sosyal"],["Facebook ve Meta reklamları","sosyal"],["Google Ads","sosyal"],["SEO ve arama görünürlüğü","site"],["E-posta pazarlama",null],["İçerik yazarlığı",null],["Reklam metni yazımı",null]]],
+ ["E-ticaret",[["Trendyol mağaza kurulumu","kurulum"],["Hepsiburada mağaza kurulumu","kurulum"],["Amazon mağaza kurulumu","kurulum"],["Shopify kurulumu","site"],["Ürün listeleme ve açıklama yazımı","katalog"],["Stok ve sipariş takibi","stok"],["Kargo ve iade süreçleri",null]]],
+ ["Tasarım ve görsel",[["Logo tasarımı","tasarim"],["Afiş ve broşür tasarımı","tasarim"],["Canva","tasarim"],["Photoshop","tasarim"],["Illustrator","tasarim"],["Video kurgu","cekim"],["Reels ve kısa video","cekim"],["Ürün fotoğraf çekimi","cekim"],["Fotoğraf düzenleme","cekim"]]],
+ ["Web ve teknoloji",[["Web sitesi kurulumu","site"],["WordPress","site"],["Web tasarım (HTML/CSS)","site"],["Google Haritalar işletme profili","harita"],["WhatsApp Business ve katalog","wa"],["QR menü ve katalog","wa"],["Sanal POS ve online ödeme","odeme"],["Bulut depolama ve e-posta kurulumu",null]]],
+ ["Ofis ve finans",[["Excel / Google Sheets","stok"],["Veri girişi","stok"],["Ön muhasebe","stok"],["E-fatura ve e-arşiv",null],["Sunum hazırlama",null],["Bütçe ve nakit akışı tablosu",null]]],
+ ["İletişim ve dil",[["İngilizce",null],["Arapça",null],["Rusça",null],["Almanca",null],["Müşteri iletişimi",null],["Yorumlara cevap verme","harita"]]]
+];
+var YETMAP = {}; YET.forEach(function(g){ g[1].forEach(function(y){ YETMAP[y[0]] = y[1]; }); });
 function uygulaBec(){
   var o = ogr("elif"); if(!o) return;
   if(!o.temel) o.temel = o.beceri.slice();
   var b = o.temel.slice();
-  Object.keys(S.ekB||{}).forEach(function(k){ if(S.ekB[k] && b.indexOf(k)<0) b.push(k); });
+  Object.keys(S.ekB||{}).forEach(function(k){ var t = YETMAP[k]; if(S.ekB[k] && t && b.indexOf(t)<0) b.push(t); });
   o.beceri = b;
 }
 function yetenekKart(){
-  var o = ogr("elif"), temel = o.temel || o.beceri;
-  var secenek = TURLER.filter(function(t){ return temel.indexOf(t[0])<0; });
-  return '<div class="card"><b>Yeteneklerini ekle</b><div class="note" style="text-align:left;margin:4px 0 10px">Derslerinde görünmeyen ama yapabildiğin işleri işaretle. Eşleşmede bunlar da hesaba katılır.</div>'+
-    '<div class="opts">'+secenek.map(function(t){ return '<button class="opt'+(S.ekB[t[0]]?' on':'')+'" data-a="kbec" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div></div>';
+  var secili = Object.keys(S.ekB).filter(function(k){ return S.ekB[k]; });
+  var opts = '<option value="">Yetenek seç…</option>'+YET.map(function(g){
+    return '<optgroup label="'+g[0]+'">'+g[1].filter(function(y){ return !S.ekB[y[0]]; }).map(function(y){ return '<option value="'+esc(y[0])+'">'+esc(y[0])+'</option>'; }).join("")+'</optgroup>';
+  }).join("");
+  var chips = secili.length ? '<div class="chips">'+secili.map(function(k){ return '<span class="chip">'+esc(k)+'<button data-a="kbec_sil" data-v="'+esc(k)+'" aria-label="Kaldır">×</button></span>'; }).join("")+'</div>' : '<div class="note" style="text-align:left">Henüz yetenek eklemedin.</div>';
+  return '<div class="card"><b>Yeteneklerini ekle</b><div class="note" style="text-align:left;margin:4px 0 10px">Derslerinde görünmeyen ama yapabildiğin işleri listeden seç. İstediğin kadar ekleyebilirsin, × ile kaldırırsın.</div>'+
+    '<select class="sel" data-a="kbec">'+opts+'</select>'+chips+'</div>';
 }
 function viewKayit(){
   var up = function(k, ad, dosya, var_){
@@ -545,6 +561,11 @@ function ilanOlustur(){
   else { S.bilgi = "Önce bir iş seçin ya da kendi cümlenizi yazın."; }
 }
 function ilerle(){ if(S.secili){ S.adim = 4; } }
+document.addEventListener("change", function(ev){
+  var el = ev.target; if(!el || el.getAttribute("data-a")!=="kbec") return;
+  if(el.value){ S.ekB[el.value] = true; }
+  render();
+});
 document.addEventListener("click", function(ev){
   var el = ev.target.closest("[data-a]"); if(!el) return;
   var a = el.getAttribute("data-a"), v = el.getAttribute("data-v");
@@ -581,7 +602,7 @@ document.addEventListener("click", function(ev){
   else if(a==="o_teslim"){ if(S.durum==="planli") S.durum = "teslim"; }
   else if(a==="onayla"){ S.durum = "odendi"; }
   else if(a==="reset"){ S = yeni(); resetOgr(); }
-  else if(a==="kbec"){ S.ekB[v] = !S.ekB[v]; }
+  else if(a==="kbec_sil"){ S.ekB[v] = false; }
   else if(a==="yeniden"){ S.adim = 1; S.g = null; S.secler = {}; S.secAdet = null; S.msg = ""; S.ozet = ""; S.durum = "taslak"; S.secili = null; S.slot = null; S.red = {}; }
   else if(a==="kyukle"){ if(v==="belge") S.kb = true; else S.kt = true; }
   else if(a==="ktara"){ if(S.kb && S.kt && S.kT==="yok"){ S.kT = "bekle"; setTimeout(function(){ S.kT = "bitti"; render(); }, 1400); } }
