@@ -6,7 +6,7 @@ COSMOPOL Hackathon 2026 (Yerel işletmeleri dijitalleştirme) için ekip **corte
 
 ## Problem
 
-Dijitalleşmek isteyen ama araçları öğrenecek vakti ve yönetecek ekibi olmayan küçük esnaf, işini online'a taşıyamıyor. Özellikle orta yaş ve üzeri esnaf için uygulama ve ilan açıp başvuru okumak zor.
+Dijitalleşmek isteyen ama araçları öğrenecek vakti ve yönetecek ekibi olmayan küçük esnaf, işini online'a taşıyamıyor. Özellikle orta yaş ve üzeri esnaf için uygulama ve ilan açıp başvuru okumak zor
 
 ## Çözüm
 
