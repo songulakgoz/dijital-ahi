@@ -5,9 +5,9 @@
 <title>Çırak – Esnaf ile öğrenciyi eşleştiren MVP</title>
 <meta name="claude:search" content="Çırak, küçük esnafı dijital işleri yapacak öğrenciyle eşleştiren tıklanabilir bir uygulama prototipidir. Esnaf mesajını yazar, sistem görev kartı çıkarır, uygun öğrenciler önerilir, fiyat pazarlığı yapılır ve iş onaylanınca ödeme serbest kalır. Koyu yeşil, şeftali ve mercan renkli, telefon ekranı görünümlü bir demo. Hackathon MVP, Upwork veya Armut benzeri iş eşleştirme demosu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#0B0908;--surf:rgba(255,255,255,.06);--ink:#F4E6DA;--mut:#B3A296;--line:rgba(253,213,176,.22);--acc:#32594F;--acc2:#FDD5B0;--coral:#FF747D;--ok:#CFE6DC;--okbg:#32594F;--warn:rgba(255,116,125,.12);--head:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--script:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive}
+:root{--bg:#FAF8F4;--surf:#FFFFFF;--ink:#16181A;--mut:#6B6F6C;--line:#E3DFD7;--acc:#32594F;--acc2:#32594F;--coral:#32594F;--ok:#32594F;--okbg:#32594F;--warn:#F1F5F3;--soft:#FBEBDD;--head:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--script:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
 button,input,textarea{font-family:inherit}
 body{margin:0;background:#050505;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
@@ -114,6 +114,55 @@ th{color:var(--mut);font-weight:600}
 .choice .ic{flex:none;width:48px;height:48px;border-radius:2px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center}
 .choice .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .reset{background:none;border:0;color:var(--mut);font-size:11px;cursor:pointer;text-decoration:underline}
+
+/* sade tema */
+body{background:#E9E6DF}
+#app{background:var(--bg);color:var(--ink)}
+@media (min-width:600px){#app{box-shadow:0 10px 40px rgba(0,0,0,.12)}}
+.top{background:#fff}
+.rolchip{font-family:var(--head);font-size:13px;font-weight:700;color:var(--acc);background:#E8EFEC;padding:4px 10px;border-radius:999px}
+.brand span{letter-spacing:-.3px}
+h2{letter-spacing:-.5px}
+.card,.opt,.btn,.tag,.msg,.avatar,.stab,.star,textarea,.out,.choice,.score,.stepper button,.mic{border-radius:12px}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04);backdrop-filter:none}
+.card.peach{background:var(--soft);border-color:#F3D9C2;color:var(--ink)}
+.card.peach .note{color:#7A6250}
+.card.green{background:var(--acc);color:#fff}
+.btn{background:var(--acc);color:#fff}
+.btn.alt{background:var(--acc);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.opt{background:#fff;color:var(--ink)}
+.opt:hover{border-color:var(--acc)}
+.opt.on{background:#E8EFEC;color:var(--acc);border-color:var(--acc);box-shadow:none}
+textarea{background:#fff;color:var(--ink)}
+textarea:focus{outline:2px solid var(--acc)}
+.lab{color:var(--mut);letter-spacing:.6px}
+.tag{background:#EEF1EF;color:#3b4a45}
+.tag.ok{background:#E3EFE9;color:var(--acc)}
+.tag.hot{background:var(--acc);color:#fff}
+.score{background:#E8EFEC;color:var(--acc)}
+.msg{background:var(--warn);border-left:3px solid var(--acc);color:var(--ink)}
+.mic{background:var(--acc)}.mic svg{stroke:#fff}
+.stab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.star.on{color:#fff;background:var(--acc)}
+.bar i{background:#E3DFD7}.bar i.on{background:var(--acc)}
+.big .plab{color:var(--acc)}
+.stepper button{color:var(--acc);border-color:var(--acc)}
+.card.peach .stepper button{border-color:var(--acc);color:var(--acc)}
+.card.peach .price{color:var(--ink)}
+.out{background:#fff;color:var(--ink)}
+.kv b{color:var(--ink)}
+.card.green .kv span{color:rgba(255,255,255,.8)}
+.hero{background:none;padding:56px 22px 28px;text-align:center}
+.hero .logo{font-family:var(--head);color:var(--ink);text-shadow:none;font-size:48px;letter-spacing:-1.5px}
+.hero .who2{font-family:var(--head);font-size:15px;font-weight:600;color:var(--mut);margin-top:10px}
+.choice{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.choice.p,.choice.w{background:#fff;color:var(--ink);border-color:var(--line)}
+.choice .ic{border:0;background:#E8EFEC;color:var(--acc);border-radius:12px}
+.choice.p .ic{background:var(--soft);color:#8a5a2b}
+.choice .go{background:var(--acc);color:#fff;border-radius:999px}
+.choice b{font-size:19px}
+.demo{color:var(--mut)}
 </style>
 <div id="app"></div>
 <script>
@@ -250,7 +299,7 @@ function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:n
 S = yeni();
 function resetOgr(){}
 var $app = document.getElementById("app");
-var AVR = {elif:["#32594F","#FDD5B0"],mert:["#FDD5B0","#32594F"],zeynep:["#FF747D","#050505"],can:["#2a2220","#FDD5B0"]};
+var AVR = {elif:["#32594F","#E8EFEC"],mert:["#C9D8D2","#32594F"],zeynep:["#FBEBDD","#8a5a2b"],can:["#E3DFD7","#4a4a46"]};
 function avatar(id){
   var c = AVR[id] || ["#32594F","#FDD5B0"];
   return '<div class="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="'+c[0]+'"/><circle cx="24" cy="19" r="8" fill="'+c[1]+'"/><path d="M8 46c0-9.5 7-15 16-15s16 5.5 16 15z" fill="'+c[1]+'"/></svg></div>';
@@ -424,10 +473,9 @@ function viewOgrenci(){
 }
 function viewGiris(){
   return '<div class="hero"><div class="logo">Çırak</div><div class="who2">Çırak dükkânınıza gelir, birlikte dijitale taşırsınız.</div></div>'+
-    '<div class="body"><h2>Nasıl devam edeceksiniz?</h2><p class="sub">Rolünüzü seçin, size uygun ekranı açalım.</p>'+
+    '<div class="body">'+
     '<button class="choice p" data-a="giris" data-v="esnaf"><span class="ic">'+IC_SHOP+'</span><span><b>Esnafım</b>Dijital işlerimi dükkânımda birlikte yapacak biri arıyorum.</span><span class="go">›</span></button>'+
-    '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button></div>'+
-    '<div class="demo">Hackathon MVP · örnek veriler</div>';
+    '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button></div>';
 }
 function render(){
   $app.className = (S.giris && S.rol==="esnaf") ? ("big"+(S.xl?" xl":"")) : "";
