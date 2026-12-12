@@ -301,7 +301,7 @@ var ORNEK = [
   "Instagram'da satış yapmak istiyorum ama bilmiyorum, ürünlerim için yardım lazım."
 ];
 var S;
-function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:"", ogTab:"isler", kb:false, kt:false, kT:"yok", kayitTamam:false, xl:false, puan:0, etiket:{}, puanVerildi:false}; }
+function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:"", ogTab:"isler", kb:false, kt:false, ekB:{}, kT:"yok", kayitTamam:false, xl:false, puan:0, etiket:{}, puanVerildi:false}; }
 S = yeni();
 function resetOgr(){}
 var $app = document.getElementById("app");
@@ -423,6 +423,19 @@ function viewTeslim(){
   var guv = "";
   return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
 }
+function uygulaBec(){
+  var o = ogr("elif"); if(!o) return;
+  if(!o.temel) o.temel = o.beceri.slice();
+  var b = o.temel.slice();
+  Object.keys(S.ekB||{}).forEach(function(k){ if(S.ekB[k] && b.indexOf(k)<0) b.push(k); });
+  o.beceri = b;
+}
+function yetenekKart(){
+  var o = ogr("elif"), temel = o.temel || o.beceri;
+  var secenek = TURLER.filter(function(t){ return temel.indexOf(t[0])<0; });
+  return '<div class="card"><b>Yeteneklerini ekle</b><div class="note" style="text-align:left;margin:4px 0 10px">Derslerinde görünmeyen ama yapabildiğin işleri işaretle. Eşleşmede bunlar da hesaba katılır.</div>'+
+    '<div class="opts">'+secenek.map(function(t){ return '<button class="opt'+(S.ekB[t[0]]?' on':'')+'" data-a="kbec" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div></div>';
+}
 function viewKayit(){
   var up = function(k, ad, dosya, var_){
     return '<div class="card"><div class="row"><div><b>'+ad+'</b><br><span style="font-size:12px;color:var(--mut)">'+(var_?dosya:'PDF veya fotoğraf')+'</span></div>'+
@@ -444,7 +457,7 @@ function viewKayit(){
       '<div class="kv"><span>Belge durumu</span><b>Doğrulandı</b></div>'+
       '<div style="margin-top:8px"><b style="font-size:13px">Derslerine göre yapabileceğin işler</b><div style="margin-top:6px">'+o.beceri.map(function(b){return '<span class="tag">'+KISA[b]+'</span>';}).join("")+'</div></div>'+
       '<table style="margin-top:10px"><tr><th>Ders</th><th>Uygun iş</th></tr>'+rows+'</table></div>'+
-      '<button class="btn" data-a="ktamam">Kaydı tamamla</button>';
+      yetenekKart()+'<button class="btn" data-a="ktamam">Kaydı tamamla</button>';
   }
   return h;
 }
@@ -461,7 +474,7 @@ function viewOgrenci(){
     var dersRows = DERSLER.map(function(d){ return '<tr><td>'+esc(d.ad)+'</td><td>'+(d.b.length?d.b.map(function(b){return KISA[b];}).join(", "):"–")+'</td></tr>'; }).join("");
     var tarama = '<div class="card"><div class="row"><b>Belge ve transkript</b><span class="tag ok">Yapay zekâ tarandı</span></div><div class="kv"><span>Öğrenci belgesi</span><b>Yüklendi, doğrulandı</b></div><div class="kv"><span>Kimlik</span><b>Doğrulandı</b></div><div class="kv"><span>Transkript</span><b>Yüklendi</b></div>'+
       (cur.id==="elif" ? '<table><tr><th>Ders</th><th>Uygun iş</th></tr>'+dersRows+'</table>' : '')+'</div>';
-    return nav+'<h2>Profilim</h2>'+prof+tarama+'<div class="card"><div class="kv"><span>Ortalama puan</span><b>★ '+cur.puan+'</b></div><div class="kv"><span>Tamamlanan iş</span><b>'+kb.n+'</b></div></div>';
+    return nav+'<h2>Profilim</h2>'+prof+tarama+(cur.id==="elif"?yetenekKart():"")+'<div class="card"><div class="kv"><span>Ortalama puan</span><b>★ '+cur.puan+'</b></div><div class="kv"><span>Tamamlanan iş</span><b>'+kb.n+'</b></div></div>';
   }
   if(tab==="kazanc"){
     var deney = Object.keys(kb.deney).map(function(k){ return '<span class="tag">'+KISA[k]+' · '+kb.deney[k]+' iş</span>'; }).join("");
@@ -505,6 +518,7 @@ function viewGiris(){
     '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button></div>';
 }
 function render(){
+  uygulaBec();
   $app.className = (S.giris && S.rol==="esnaf") ? ("big"+(S.xl?" xl":"")) : "";
   if(!S.giris){ $app.innerHTML = viewGiris(); return; }
   var ic = "";
@@ -567,6 +581,7 @@ document.addEventListener("click", function(ev){
   else if(a==="o_teslim"){ if(S.durum==="planli") S.durum = "teslim"; }
   else if(a==="onayla"){ S.durum = "odendi"; }
   else if(a==="reset"){ S = yeni(); resetOgr(); }
+  else if(a==="kbec"){ S.ekB[v] = !S.ekB[v]; }
   else if(a==="yeniden"){ S.adim = 1; S.g = null; S.secler = {}; S.secAdet = null; S.msg = ""; S.ozet = ""; S.durum = "taslak"; S.secili = null; S.slot = null; S.red = {}; }
   else if(a==="kyukle"){ if(v==="belge") S.kb = true; else S.kt = true; }
   else if(a==="ktara"){ if(S.kb && S.kt && S.kT==="yok"){ S.kT = "bekle"; setTimeout(function(){ S.kT = "bitti"; render(); }, 1400); } }
