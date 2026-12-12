@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#FAF8F4;--surf:#FFFFFF;--ink:#16181A;--mut:#6B6F6C;--line:#E3DFD7;--acc:#32594F;--acc2:#32594F;--coral:#32594F;--ok:#32594F;--okbg:#32594F;--warn:#F1F5F3;--soft:#FBEBDD;--head:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--script:"Inter",system-ui,sans-serif}
+:root{--bg:#FAF8F4;--surf:#FFFFFF;--ink:#16181A;--mut:#6B6F6C;--line:#E3DFD7;--acc:#B5532F;--acc2:#B5532F;--coral:#B5532F;--ok:#B5532F;--okbg:#B5532F;--warn:#FAF0EA;--soft:#FBF1E6;--head:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--script:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
 button,input,textarea{font-family:inherit}
 body{margin:0;background:#050505;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
@@ -120,12 +120,12 @@ body{background:#E9E6DF}
 #app{background:var(--bg);color:var(--ink)}
 @media (min-width:600px){#app{box-shadow:0 10px 40px rgba(0,0,0,.12)}}
 .top{background:#fff}
-.rolchip{font-family:var(--head);font-size:22px;font-weight:800;color:var(--acc);background:#E8EFEC;padding:8px 18px;border-radius:999px}
+.rolchip{font-family:var(--head);font-size:22px;font-weight:800;color:var(--acc);background:#F6E6DD;padding:8px 18px;border-radius:999px}
 .brand span{letter-spacing:-.3px}
 h2{letter-spacing:-.5px}
 .card,.opt,.btn,.tag,.msg,.avatar,.stab,.star,textarea,.out,.choice,.score,.stepper button,.mic{border-radius:12px}
 .card{box-shadow:0 1px 2px rgba(0,0,0,.04);backdrop-filter:none}
-.card.peach{background:var(--soft);border-color:#F3D9C2;color:var(--ink)}
+.card.peach{background:var(--soft);border-color:#F0DCC8;color:var(--ink)}
 .card.peach .note{color:#7A6250}
 .card.green{background:var(--acc);color:#fff}
 .btn{background:var(--acc);color:#fff}
@@ -133,14 +133,14 @@ h2{letter-spacing:-.5px}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .opt{background:#fff;color:var(--ink)}
 .opt:hover{border-color:var(--acc)}
-.opt.on{background:#E8EFEC;color:var(--acc);border-color:var(--acc);box-shadow:none}
+.opt.on{background:#F6E6DD;color:var(--acc);border-color:var(--acc);box-shadow:none}
 textarea{background:#fff;color:var(--ink)}
 textarea:focus{outline:2px solid var(--acc)}
 .lab{color:var(--mut);letter-spacing:.6px}
-.tag{background:#EEF1EF;color:#3b4a45}
-.tag.ok{background:#E3EFE9;color:var(--acc)}
+.tag{background:#F1ECE6;color:#5a4a42}
+.tag.ok{background:#F6E6DD;color:var(--acc)}
 .tag.hot{background:var(--acc);color:#fff}
-.score{background:#E8EFEC;color:var(--acc)}
+.score{background:#F6E6DD;color:var(--acc)}
 .msg{background:var(--warn);border-left:3px solid var(--acc);color:var(--ink)}
 .mic{background:var(--acc)}.mic svg{stroke:#fff}
 .stab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -158,10 +158,16 @@ textarea:focus{outline:2px solid var(--acc)}
 .hero .who2{font-family:var(--head);font-size:15px;font-weight:600;color:var(--mut);margin-top:10px}
 .choice{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .choice.p,.choice.w{background:#fff;color:var(--ink);border-color:var(--line)}
-.choice .ic{border:0;background:#E8EFEC;color:var(--acc);border-radius:12px}
-.choice.p .ic{background:var(--soft);color:#8a5a2b}
+.choice .ic{border:0;background:#F6E6DD;color:var(--acc);border-radius:12px}
+.choice.p .ic{background:#F6E6DD;color:var(--acc)}
 .choice .go{background:var(--acc);color:#fff;border-radius:999px}
 .choice b{font-size:19px}
+.rank{width:26px;height:26px;border-radius:999px;background:#F1ECE6;color:var(--ink);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.card.top1{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.btn.alt2{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.scan{height:6px;background:#F1ECE6;border-radius:999px;margin-top:12px;overflow:hidden}
+.scan i{display:block;height:100%;width:40%;background:var(--acc);border-radius:999px;animation:scn 1s ease-in-out infinite alternate}
+@keyframes scn{from{margin-left:0}to{margin-left:60%}}
 .demo{color:var(--mut)}
 </style>
 <div id="app"></div>
@@ -295,13 +301,13 @@ var ORNEK = [
   "Instagram'da satış yapmak istiyorum ama bilmiyorum, ürünlerim için yardım lazım."
 ];
 var S;
-function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:"", ogTab:"isler", xl:false, puan:0, etiket:{}, puanVerildi:false}; }
+function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:"", ogTab:"isler", kb:false, kt:false, kT:"yok", kayitTamam:false, xl:false, puan:0, etiket:{}, puanVerildi:false}; }
 S = yeni();
 function resetOgr(){}
 var $app = document.getElementById("app");
-var AVR = {elif:["#32594F","#E8EFEC"],mert:["#C9D8D2","#32594F"],zeynep:["#FBEBDD","#8a5a2b"],can:["#E3DFD7","#4a4a46"]};
+var AVR = {elif:["#B5532F","#F6E6DD"],mert:["#E9C9B8","#8E3F20"],zeynep:["#F1ECE6","#B5532F"],can:["#3A2F2A","#F6E6DD"]};
 function avatar(id){
-  var c = AVR[id] || ["#32594F","#FDD5B0"];
+  var c = AVR[id] || ["#B5532F","#FDD5B0"];
   return '<div class="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="'+c[0]+'"/><circle cx="24" cy="19" r="8" fill="'+c[1]+'"/><path d="M8 46c0-9.5 7-15 16-15s16 5.5 16 15z" fill="'+c[1]+'"/></svg></div>';
 }
 var IC_SHOP = '<svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg>';
@@ -360,22 +366,21 @@ function viewGorev(){
     '<div class="row"><button class="btn ghost" data-a="geri1">Düzenle</button><button class="btn" data-a="yayinla">Onayla, öğrenci öner</button></div>';
 }
 function viewEslesme(){
-  var g = S.g, list = eslestir(g, 0, S.red);
-  var head = '<h2>Eşleşilen öğrenci</h2><p class="sub">Bölümüne, transkriptine ve dükkânınıza yakınlığına göre seçtik. Kabul edebilir ya da reddedebilirsiniz.</p>';
-  if(!list.length) return head+'<div class="msg">Şu an uygun öğrenci kalmadı.</div><button class="btn" data-a="tekrar">Yeniden dene</button>';
-  var x = list[0], o = x.o;
-  var n = g.items.filter(function(i){ return kapsam(o, i.tur)>0; }).length;
+  var g = S.g, list = eslestir(g, 0, S.red).slice(0,3);
+  var head = '<h2>Uygun öğrenciler</h2><p class="sub">Uygunluğa göre en iyi üç öğrenciyi sıraladık. Birini seçin.</p>';
   var secTurler = g.items.map(function(i){ return i.tur; });
-  var tags = o.beceri.filter(function(b){ return secTurler.indexOf(b)>-1; }).map(function(b){ return '<span class="tag">'+KISA[b]+'</span>'; }).join("");
-  var card = '<div class="card"><div class="row">'+avatar(o.id)+'<div style="flex:1"><b>'+esc(o.ad)+'</b><br><span style="font-size:12px;color:var(--mut)">'+esc(o.bolum)+' · '+esc(o.yer)+'</span></div><div class="score">%'+x.skor+'</div></div>'+
-    '<div style="margin:10px 0"><span class="tag ok">Kimlik doğrulandı</span><span class="tag ok">Öğrenci belgesi doğrulandı</span>'+tags+'</div>'+
-    '<div class="kv"><span>Dükkânınıza uzaklık</span><b>'+o.km+' km</b></div>'+
-    '<div class="kv"><span>İşlerin</span><b>'+n+'/'+g.items.length+' tanesini yapabiliyor</b></div>'+
-    '<div class="kv"><span>Puan ve geçmiş</span><b>★ '+o.puan+' · '+o.gecmis.length+' iş</b></div>'+
-    '<div class="kv"><span>Ücret</span><b>'+tl(g.oneri)+'</b></div>'+
-    '</div>';
-  var btns = '<div class="row"><button class="btn ghost" data-a="e_red" data-v="'+o.id+'">Reddet</button><button class="btn" data-a="e_kabul" data-v="'+o.id+'">Kabul et</button></div>';
-  return head+card+btns;
+  var cards = list.map(function(x, i){
+    var o = x.o;
+    var n = g.items.filter(function(it){ return kapsam(o, it.tur)>0; }).length;
+    var tags = o.beceri.filter(function(b){ return secTurler.indexOf(b)>-1; }).map(function(b){ return '<span class="tag">'+KISA[b]+'</span>'; }).join("");
+    return '<div class="card'+(i===0?' top1':'')+'"><div class="row"><span class="rank">'+(i+1)+'</span>'+avatar(o.id)+'<div style="flex:1"><b>'+esc(o.ad)+'</b><br><span style="font-size:12px;color:var(--mut)">'+esc(o.bolum)+' · '+esc(o.yer)+'</span></div><div class="score">%'+x.skor+'</div></div>'+
+      '<div style="margin:10px 0">'+(i===0?'<span class="tag hot">En uygun</span>':'')+tags+'</div>'+
+      '<div class="kv"><span>Dükkânınıza uzaklık</span><b>'+o.km+' km</b></div>'+
+      '<div class="kv"><span>İşlerin</span><b>'+n+'/'+g.items.length+' tanesini yapabiliyor</b></div>'+
+      '<div class="kv"><span>Puan ve geçmiş</span><b>★ '+o.puan+' · '+o.gecmis.length+' iş</b></div>'+
+      '<button class="btn'+(i===0?'':' alt2')+'" style="margin-top:10px" data-a="e_kabul" data-v="'+o.id+'">Bu öğrenciyi seç</button></div>';
+  }).join("");
+  return head+cards+'<button class="btn ghost" data-a="yeniden">Geri dön, işlemi sıfırla</button>';
 }
 function viewTeslim(){
   var o = ogr(S.secili), g = S.g;
@@ -418,7 +423,33 @@ function viewTeslim(){
   var guv = "";
   return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
 }
+function viewKayit(){
+  var up = function(k, ad, dosya, var_){
+    return '<div class="card"><div class="row"><div><b>'+ad+'</b><br><span style="font-size:12px;color:var(--mut)">'+(var_?dosya:'PDF veya fotoğraf')+'</span></div>'+
+      (var_?'<span class="tag ok">Yüklendi ✓</span>':'<button class="btn sm" data-a="kyukle" data-v="'+k+'">Yükle</button>')+'</div></div>';
+  };
+  var h = '<h2>Öğrenci kaydı</h2><p class="sub">Belgelerinizi yükleyin. Bölümünüzü ve derslerinizi yapay zekâ okur, size uygun işleri çıkarır.</p>';
+  h += up("belge","Öğrenci belgesi","ogrenci_belgesi.pdf",S.kb)+up("transkript","Transkript","transkript.pdf",S.kt);
+  if(S.kT==="yok"){
+    h += '<button class="btn" data-a="ktara"'+((S.kb&&S.kt)?'':' disabled')+'>Belgeleri tara</button><div class="note" style="margin-top:8px">Demoda dosya seçilmez, belge yüklenmiş gibi devam edilir.</div>';
+  } else if(S.kT==="bekle"){
+    h += '<div class="card"><b>Yapay zekâ belgeleri tarıyor…</b><div class="scan"><i></i></div></div>';
+  } else {
+    var o = ogr("elif");
+    var rows = DERSLER.map(function(d){ return '<tr><td>'+esc(d.ad)+'</td><td>'+(d.b.length?d.b.map(function(b){return KISA[b];}).join(", "):"–")+'</td></tr>'; }).join("");
+    h += '<div class="card"><div class="row"><b>Tarama sonucu</b><span class="tag ok">Tamamlandı</span></div>'+
+      '<div class="kv"><span>Ad soyad</span><b>'+esc(o.ad.replace("K.","Kaya"))+'</b></div>'+
+      '<div class="kv"><span>Üniversite</span><b>İstanbul Üniversitesi</b></div>'+
+      '<div class="kv"><span>Bölüm</span><b>İşletme, 3. sınıf</b></div>'+
+      '<div class="kv"><span>Belge durumu</span><b>Doğrulandı</b></div>'+
+      '<div style="margin-top:8px"><b style="font-size:13px">Derslerine göre yapabileceğin işler</b><div style="margin-top:6px">'+o.beceri.map(function(b){return '<span class="tag">'+KISA[b]+'</span>';}).join("")+'</div></div>'+
+      '<table style="margin-top:10px"><tr><th>Ders</th><th>Uygun iş</th></tr>'+rows+'</table></div>'+
+      '<button class="btn" data-a="ktamam">Kaydı tamamla</button>';
+  }
+  return h;
+}
 function viewOgrenci(){
+  if(!S.kayitTamam) return viewKayit();
   var cur = ogr(S.secili || "elif");
   var tab = S.ogTab || "isler";
   var tabs = [["isler","İşlerim"],["kazanc","Kazancım"],["profil","Profilim"]];
@@ -536,6 +567,10 @@ document.addEventListener("click", function(ev){
   else if(a==="o_teslim"){ if(S.durum==="planli") S.durum = "teslim"; }
   else if(a==="onayla"){ S.durum = "odendi"; }
   else if(a==="reset"){ S = yeni(); resetOgr(); }
+  else if(a==="yeniden"){ S.adim = 1; S.g = null; S.secler = {}; S.secAdet = null; S.msg = ""; S.ozet = ""; S.durum = "taslak"; S.secili = null; S.slot = null; S.red = {}; }
+  else if(a==="kyukle"){ if(v==="belge") S.kb = true; else S.kt = true; }
+  else if(a==="ktara"){ if(S.kb && S.kt && S.kT==="yok"){ S.kT = "bekle"; setTimeout(function(){ S.kT = "bitti"; render(); }, 1400); } }
+  else if(a==="ktamam"){ if(S.kT==="bitti"){ S.kayitTamam = true; S.ogTab = "isler"; } }
   else if(a==="xl"){ S.xl = !S.xl; }
   else if(a==="ogtab"){ S.ogTab = v; }
   else if(a==="yildiz"){ S.puan = +v; }
