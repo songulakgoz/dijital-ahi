@@ -1,6 +1,6 @@
-# Çırak
+# Dijital Ahi
 
-**Çırak dükkânınıza gelir, birlikte dijitale taşırsınız.**
+**Dijital Ahi dükkânınıza gelir, birlikte dijitale taşırsınız.**
 
 COSMOPOL Hackathon 2026 (Yerel işletmeleri dijitalleştirme) için ekip **cortex** tarafından hazırlandı.
 
@@ -10,7 +10,7 @@ Dijitalleşmek isteyen ama araçları öğrenecek vakti ve yönetecek ekibi olma
 
 ## Çözüm
 
-Çırak, esnafı bölümü uygun üniversite öğrencisiyle eşleştirir. Öğrenci esnafın dükkânına gelir, dijital işi (web sitesi, pazaryeri mağazası, sosyal medya, Google Haritalar, WhatsApp, ürün çekimi ve katalog, stok girişi, online ödeme, tasarım) onunla birlikte yapar ve nasıl yapıldığını gösterir.
+Dijital Ahi, esnafı bölümü uygun üniversite öğrencisiyle eşleştirir. Öğrenci esnafın dükkânına gelir, dijital işi (web sitesi, pazaryeri mağazası, sosyal medya, Google Haritalar, WhatsApp, ürün çekimi ve katalog, stok girişi, online ödeme, tasarım) onunla birlikte yapar ve nasıl yapıldığını gösterir.
 
 - Esnaf için: ilan açmak birkaç seçimle bitiyor, başvuru okumuyor, sistem tek bir öğrenci öneriyor. Kabul ya da red.
 - Öğrenci için: gerçek bir dükkânda deneyim ve gelir.

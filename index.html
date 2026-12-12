@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Çırak – Esnaf ile öğrenciyi eşleştiren MVP</title>
-<meta name="claude:search" content="Çırak, küçük esnafı dijital işleri yapacak öğrenciyle eşleştiren tıklanabilir bir uygulama prototipidir. Esnaf mesajını yazar, sistem görev kartı çıkarır, uygun öğrenciler önerilir, fiyat pazarlığı yapılır ve iş onaylanınca ödeme serbest kalır. Koyu yeşil, şeftali ve mercan renkli, telefon ekranı görünümlü bir demo. Hackathon MVP, Upwork veya Armut benzeri iş eşleştirme demosu.">
+<title>Dijital Ahi – Esnaf ile öğrenciyi eşleştiren MVP</title>
+<meta name="claude:search" content="Dijital Ahi, küçük esnafı dijital işleri yapacak öğrenciyle eşleştiren tıklanabilir bir uygulama prototipidir. Esnaf mesajını yazar, sistem görev kartı çıkarır, uygun öğrenciler önerilir, fiyat pazarlığı yapılır ve iş onaylanınca ödeme serbest kalır. Koyu yeşil, şeftali ve mercan renkli, telefon ekranı görünümlü bir demo. Hackathon MVP, Upwork veya Armut benzeri iş eşleştirme demosu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <style>
@@ -120,7 +120,7 @@ body{background:#E9E6DF}
 #app{background:var(--bg);color:var(--ink)}
 @media (min-width:600px){#app{box-shadow:0 10px 40px rgba(0,0,0,.12)}}
 .top{background:#fff}
-.rolchip{font-family:var(--head);font-size:13px;font-weight:700;color:var(--acc);background:#E8EFEC;padding:4px 10px;border-radius:999px}
+.rolchip{font-family:var(--head);font-size:22px;font-weight:800;color:var(--acc);background:#E8EFEC;padding:8px 18px;border-radius:999px}
 .brand span{letter-spacing:-.3px}
 h2{letter-spacing:-.5px}
 .card,.opt,.btn,.tag,.msg,.avatar,.stab,.star,textarea,.out,.choice,.score,.stepper button,.mic{border-radius:12px}
@@ -329,8 +329,7 @@ function guvence(){
 function header(){
   var adimlar = ["İlan","Görev","Eşleşme","Ziyaret"];
   var bar = adimlar.map(function(x,i){ return '<i class="'+(S.adim>=i+1?'on':'')+'"></i>'; }).join("");
-  return '<div class="top"><div class="brand"><span>Çırak</span><span class="hbtns">'+(S.rol==="esnaf"?'<button class="out" data-a="xl" aria-label="Yazıyı büyüt">A+</button>':'')+'<button class="out" data-a="cikis">Çıkış ›</button></span></div>'+
-    '<div class="who"><span class="rolchip">'+(S.rol==="esnaf"?"Esnaf":"Öğrenci")+'</span><small>Çırak dükkânınıza gelir</small></div></div>'+
+  return '<div class="top"><div class="brand"><span class="rolchip">'+(S.rol==="esnaf"?"Esnaf":"Öğrenci")+'</span><span class="hbtns">'+(S.rol==="esnaf"?'<button class="out" data-a="xl" aria-label="Yazıyı büyüt">A+</button>':'')+'<button class="out" data-a="cikis">Çıkış ›</button></span></div></div>'+
     (S.rol==="esnaf"?'<div class="prog"><div class="bar">'+bar+'</div><div class="plab">Adım '+S.adim+'/4 · '+adimlar[S.adim-1]+'</div></div>':'');
 }
 var TURLER = [["site","Web sitesi kurulumu"],["kurulum","Pazaryeri mağazası (Trendyol, Hepsiburada)"],["sosyal","Instagram ve sosyal medya hesabı"],["harita","Google Haritalar işletme profili"],["wa","WhatsApp Business ve katalog"],["odeme","Online ödeme ve sanal POS"],["cekim","Ürün fotoğraf çekimi"],["katalog","Çekim + katalog hazırlama"],["stok","Stok ve ürün girişi"],["tasarim","Logo ve afiş tasarımı"]];
@@ -355,31 +354,28 @@ function viewGorev(){
   return '<h2>Görev kartı</h2><p class="sub">Seçimlerinizden çıkardık. Yanlışsa geri dönüp düzeltin.</p>'+
     '<div class="msg">“'+esc(S.ozet||S.msg)+'”</div>'+
     '<div class="card">'+rows+
-    '<div class="kv"><span>Çalışma şekli</span><b>Öğrenci dükkânınıza gelir</b></div>'+
     '<div class="kv"><span>Tahmini süre</span><b>'+g.gun+' gün</b></div></div>'+
     '<div class="card peach"><div class="note">Toplam ücret</div><div class="price" style="text-align:center">'+tl(g.oneri)+'</div>'+
-    '<div class="note">Öğrenci işi sizinle birlikte yapar ve nasıl yapıldığını size öğretir. Fiyatlar örnektir, esnaf görüşmelerinde doğrulanacak.</div></div>'+
+    '<div class="note">Öğrenci işi sizinle birlikte yapar ve nasıl yapıldığını size öğretir.</div></div>'+
     '<div class="row"><button class="btn ghost" data-a="geri1">Düzenle</button><button class="btn" data-a="yayinla">Onayla, öğrenci öner</button></div>';
 }
 function viewEslesme(){
   var g = S.g, list = eslestir(g, 0, S.red);
-  var head = '<h2>Size önerilen öğrenci</h2><p class="sub">Bölümüne, transkriptine ve dükkânınıza yakınlığına göre seçtik. Kabul edebilir ya da reddedebilirsiniz.</p>';
+  var head = '<h2>Eşleşilen öğrenci</h2><p class="sub">Bölümüne, transkriptine ve dükkânınıza yakınlığına göre seçtik. Kabul edebilir ya da reddedebilirsiniz.</p>';
   if(!list.length) return head+'<div class="msg">Şu an uygun öğrenci kalmadı.</div><button class="btn" data-a="tekrar">Yeniden dene</button>';
   var x = list[0], o = x.o;
   var n = g.items.filter(function(i){ return kapsam(o, i.tur)>0; }).length;
   var secTurler = g.items.map(function(i){ return i.tur; });
   var tags = o.beceri.filter(function(b){ return secTurler.indexOf(b)>-1; }).map(function(b){ return '<span class="tag">'+KISA[b]+'</span>'; }).join("");
-  var yk = o.gecmis[0];
   var card = '<div class="card"><div class="row">'+avatar(o.id)+'<div style="flex:1"><b>'+esc(o.ad)+'</b><br><span style="font-size:12px;color:var(--mut)">'+esc(o.bolum)+' · '+esc(o.yer)+'</span></div><div class="score">%'+x.skor+'</div></div>'+
     '<div style="margin:10px 0"><span class="tag ok">Kimlik doğrulandı</span><span class="tag ok">Öğrenci belgesi doğrulandı</span>'+tags+'</div>'+
     '<div class="kv"><span>Dükkânınıza uzaklık</span><b>'+o.km+' km</b></div>'+
     '<div class="kv"><span>İşlerin</span><b>'+n+'/'+g.items.length+' tanesini yapabiliyor</b></div>'+
     '<div class="kv"><span>Puan ve geçmiş</span><b>★ '+o.puan+' · '+o.gecmis.length+' iş</b></div>'+
     '<div class="kv"><span>Ücret</span><b>'+tl(g.oneri)+'</b></div>'+
-    '<div class="msg"><small>Örnek yorum (demo verisi)</small><br>“'+esc(yk.yorum)+'”</div></div>';
+    '</div>';
   var btns = '<div class="row"><button class="btn ghost" data-a="e_red" data-v="'+o.id+'">Reddet</button><button class="btn" data-a="e_kabul" data-v="'+o.id+'">Kabul et</button></div>';
-  var sirada = list.length>1 ? '<div class="note" style="margin-top:12px">Sıradaki öğrenciler: '+list.slice(1).map(function(y){ return esc(y.o.ad); }).join(", ")+'</div>' : "";
-  return head+card+btns+sirada+'<div style="height:12px"></div>'+guvence();
+  return head+card+btns;
 }
 function viewTeslim(){
   var o = ogr(S.secili), g = S.g;
@@ -419,7 +415,7 @@ function viewTeslim(){
   if(dur==="planli") act = '<div class="msg">Ziyaret: '+esc(slotAd(S.slot))+'. Öğrenci dükkânınıza gelip işi sizinle birlikte yapacak.</div><button class="btn alt" data-a="o_teslim">Demo: öğrenci geldi, iş tamamlandı</button>';
   if(dur==="teslim") act = '<button class="btn alt" data-a="onayla">Onaylıyorum, ödemeyi serbest bırak</button>';
   if(dur==="odendi") act = '<div class="msg">İş tamamlandı. Bir sonraki iş 3–6 ay sonra, yine dükkânınızda.</div><button class="btn ghost" data-a="reset">Baştan dene</button>';
-  var guv = (dur==="eslesti"||dur==="planli") ? guvence() : "";
+  var guv = "";
   return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
 }
 function viewOgrenci(){
@@ -472,7 +468,7 @@ function viewOgrenci(){
   return body+'<h2 style="font-size:20px">Size atanan iş</h2>'+kart+act;
 }
 function viewGiris(){
-  return '<div class="hero"><div class="logo">Çırak</div><div class="who2">Çırak dükkânınıza gelir, birlikte dijitale taşırsınız.</div></div>'+
+  return '<div class="hero"><div class="logo">Dijital Ahi</div><div class="who2">Dijitale geçişinizi beraber planlayın</div></div>'+
     '<div class="body">'+
     '<button class="choice p" data-a="giris" data-v="esnaf"><span class="ic">'+IC_SHOP+'</span><span><b>Esnafım</b>Dijital işlerimi dükkânımda birlikte yapacak biri arıyorum.</span><span class="go">›</span></button>'+
     '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button></div>';
@@ -486,7 +482,7 @@ function render(){
   else if(S.adim===2) ic = viewGorev();
   else if(S.adim===3) ic = viewEslesme();
   else ic = viewTeslim();
-  $app.innerHTML = header()+'<div class="body">'+ic+'</div><div class="demo">Hackathon MVP · örnek veriler · <button class="reset" data-a="cikis">giriş ekranı</button> · <button class="reset" data-a="reset">sıfırla</button></div>';
+  $app.innerHTML = header()+'<div class="body">'+ic+'</div>';
 }
 function ilanOlustur(){
   if(S.msg.trim()){ S.g = gorevKarti(S.msg); S.ozet = S.msg; S.teklif = S.g.oneri; S.adim = 2; }
