@@ -77,6 +77,26 @@ textarea:focus{outline:2px solid var(--acc2);outline-offset:1px}
 .avatar{width:46px;height:46px;border-radius:2px;overflow:hidden;flex:none}
 .avatar svg{display:block;width:100%;height:100%}
 .msg{background:var(--warn);border-left:3px solid var(--coral);border-radius:2px;padding:10px 12px;font-size:13px;margin:8px 0;line-height:1.45;color:var(--ink)}
+.brand span.hbtns{display:flex;gap:8px;font-size:12px}
+.choice.d{background:transparent;color:var(--acc2);border:1px dashed var(--acc2)}
+.choice.d .ic{font-size:22px}
+.demobar{position:sticky;top:0;z-index:20;background:#FF747D;color:#050505;padding:10px 14px;font-size:13px;line-height:1.35}
+.demobar .row{display:flex;gap:8px}.demobar .btn{background:#050505;color:#FDD5B0;padding:9px 12px;font-size:13px;width:auto}
+.demobar .btn.ghost{background:transparent;color:#050505;border:1px solid #050505}
+.big .demobar .btn,.big.xl .demobar .btn{padding:9px 14px;font-size:14px;min-height:0;width:auto}
+.stabs{display:flex;gap:6px;margin-bottom:12px}
+.stab{flex:1;border:1px solid var(--line);background:transparent;color:var(--mut);padding:10px 4px;font-weight:800;font-size:13px;border-radius:2px;cursor:pointer}
+.stab.on{background:var(--acc2);color:#050505;border-color:var(--acc2)}
+.stars{display:flex;gap:6px}
+.star{border:1px solid var(--line);background:transparent;color:var(--mut);font-size:28px;line-height:1;padding:6px 10px;border-radius:2px;cursor:pointer}
+.star.on{color:#FDD5B0;background:var(--acc);border-color:var(--acc)}
+.big h2{font-size:34px}
+.big .btn{padding:20px 16px;font-size:19px;min-height:60px}
+.big .opt{padding:18px 14px;font-size:17px;min-height:60px}
+.big .kv{font-size:16px}.big .msg,.big .sub,.big .note{font-size:15px}
+.big .tag{font-size:13px;padding:5px 9px}
+.big.xl{font-size:19px}.big.xl h2{font-size:38px}.big.xl .btn,.big.xl .opt{font-size:21px}.big.xl .kv,.big.xl .msg,.big.xl .sub,.big.xl .note{font-size:18px}
+.big .plab{font-size:15px;font-weight:800;color:var(--acc2)}
 .demo{font-size:11px;color:var(--mut);text-align:center;padding:8px 14px 14px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -111,10 +131,18 @@ var PAKET = {
   odeme:{ad:"Online ödeme ve sanal POS kurulumu",sabit:1200,gun:2}
 };
 var OGRENCILER = [
-  {id:"elif",ad:"Elif K.",bolum:"İşletme, 3. sınıf",yer:"Beyazıt",km:0.8,puan:4.9,beceri:[],oran:0.9,kayitli:true},
-  {id:"mert",ad:"Mert A.",bolum:"Grafik, 2. sınıf",yer:"Laleli",km:1.4,puan:4.7,beceri:["cekim","katalog","tasarim","sosyal"],oran:0.85,kayitli:true},
-  {id:"zeynep",ad:"Zeynep T.",bolum:"Yönetim Bilişim, 4. sınıf",yer:"Vezneciler",km:2.2,puan:4.8,beceri:["stok","kurulum","site","odeme","harita"],oran:0.8,kayitli:true},
-  {id:"can",ad:"Can Y.",bolum:"Pazarlama, 3. sınıf",yer:"Fatih",km:3.1,puan:4.5,beceri:["sosyal","kurulum","harita","wa"],oran:0.75,kayitli:true}
+  {id:"elif",ad:"Elif K.",bolum:"İşletme, 3. sınıf",yer:"Beyazıt",km:0.8,puan:4.9,beceri:[],oran:0.9,kayitli:true,gecmis:[
+    {tur:"sosyal",is:"Instagram hesabı kurulumu",yer:"Ayakkabı dükkânı, Beyazıt",tutar:1020,puan:5,yorum:"Sabırla anlattı, hesabı artık kendim kullanıyorum."},
+    {tur:"stok",is:"Stok ve ürün girişi",yer:"Çanta toptancısı, Vezneciler",tutar:340,puan:5,yorum:"Listeyi birlikte yaptık, güncellemeyi öğrendim."}]},
+  {id:"mert",ad:"Mert A.",bolum:"Grafik, 2. sınıf",yer:"Laleli",km:1.4,puan:4.7,beceri:["cekim","katalog","tasarim","sosyal"],oran:0.85,kayitli:true,gecmis:[
+    {tur:"cekim",is:"Ürün fotoğraf çekimi",yer:"Saat ve gözlük dükkânı, Laleli",tutar:510,puan:5,yorum:"Telefonla çekmeyi gösterdi, ışığı ayarlamayı öğrendim."},
+    {tur:"tasarim",is:"Logo ve afiş tasarımı",yer:"Terzi, Fatih",tutar:1275,puan:4,yorum:"Afiş güzel oldu, biraz geç geldi."}]},
+  {id:"zeynep",ad:"Zeynep T.",bolum:"Yönetim Bilişim, 4. sınıf",yer:"Vezneciler",km:2.2,puan:4.8,beceri:["stok","kurulum","site","odeme","harita"],oran:0.8,kayitli:true,gecmis:[
+    {tur:"site",is:"Web sitesi kurulumu",yer:"Hediyelik eşya dükkânı, Eminönü",tutar:2975,puan:5,yorum:"Siteye ürün eklemeyi bana öğretti."},
+    {tur:"harita",is:"Google Haritalar işletme profili",yer:"Kuaför, Vezneciler",tutar:510,puan:5,yorum:"Yorumlara cevap vermeyi gösterdi."}]},
+  {id:"can",ad:"Can Y.",bolum:"Pazarlama, 3. sınıf",yer:"Fatih",km:3.1,puan:4.5,beceri:["sosyal","kurulum","harita","wa"],oran:0.75,kayitli:true,gecmis:[
+    {tur:"sosyal",is:"Instagram hesabı kurulumu",yer:"Pastane, Fatih",tutar:1020,puan:4,yorum:"Anlayışlıydı, ilk paylaşımı birlikte yaptık."},
+    {tur:"wa",is:"WhatsApp Business ve katalog",yer:"Manav, Aksaray",tutar:595,puan:4,yorum:"Kataloğu müşterilere göndermeyi öğrendim."}]}
 ];
 function turlar(msg){
   var m = (msg||"").toLowerCase();
@@ -218,7 +246,7 @@ var ORNEK = [
   "Instagram'da satış yapmak istiyorum ama bilmiyorum, ürünlerim için yardım lazım."
 ];
 var S;
-function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:""}; }
+function yeni(){ return {rol:"esnaf", adim:1, msg:"", g:null, teklif:0, secili:null, fiyat:0, durum:"taslak", karsi:{}, bilgi:"", red:{}, dosya:"", tarandi:false, giris:false, secler:{}, secAdet:null, slot:null, ozet:"", ogTab:"isler", xl:false, demo:-1, puan:0, etiket:{}, puanVerildi:false}; }
 S = yeni();
 function resetOgr(){}
 var $app = document.getElementById("app");
@@ -233,10 +261,32 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&am
 function tl(n){ return Number(n).toLocaleString("tr-TR")+" TL"; }
 function ogr(id){ return OGRENCILER.filter(function(o){return o.id===id;})[0]; }
 
+var ETIKETLER = [["zaman","Zamanında geldi"],["anlatti","İyi anlattı"],["sabir","Sabırlıydı"],["temiz","Düzenli çalıştı"]];
+function etiketAd(k){ var r = ETIKETLER.filter(function(e){ return e[0]===k; })[0]; return r ? r[1] : ""; }
+function kazancBilgi(o){
+  var top = 0, n = o.gecmis.length, deney = {}, cur = null;
+  o.gecmis.forEach(function(g){ top += g.tutar; deney[g.tur] = (deney[g.tur]||0)+1; });
+  if(S.durum==="odendi" && S.secili===o.id && S.g){
+    cur = komisyon(S.fiyat).net; top += cur; n++;
+    S.g.items.forEach(function(i){ deney[i.tur] = (deney[i.tur]||0)+1; });
+  }
+  return {top:top, n:n, deney:deney, cur:cur};
+}
+function guvence(){
+  var m = ["Öğrenci belgesi ve kimliği doğrulanır","Öğrenci dükkânınızda sizinle birlikte çalışır, tek başına bırakılmaz","Ödeme siz onaylayana kadar emanette durur","Memnun kalmazsanız ödeme serbest bırakılmaz ve destek devreye girer"];
+  return '<div class="card"><b>Güvende olmanız için</b>'+m.map(function(t){ return '<div class="kv"><span>✅ '+t+'</span></div>'; }).join("")+
+    '<div class="note" style="text-align:left;margin-top:6px">Destek ve doğrulama adımları bu demoda örnek akıştır.</div></div>';
+}
+function demoBar(){
+  if(S.demo<0) return "";
+  var d = DEMO[S.demo], son = S.demo>=DEMO.length-1;
+  return '<div class="demobar"><div><b>Demo '+(S.demo+1)+'/'+DEMO.length+'</b> · '+d.t+'</div><div class="row" style="margin-top:8px">'+
+    (son?'':'<button class="btn sm" data-a="dsonraki">Sonraki ›</button>')+'<button class="btn ghost sm" data-a="dbitir">Demoyu kapat</button></div></div>';
+}
 function header(){
   var adimlar = ["İlan","Görev","Eşleşme","Ziyaret"];
   var bar = adimlar.map(function(x,i){ return '<i class="'+(S.adim>=i+1?'on':'')+'"></i>'; }).join("");
-  return '<div class="top"><div class="brand"><span>Çırak</span><button class="out" data-a="cikis">Çıkış ›</button></div>'+
+  return '<div class="top"><div class="brand"><span>Çırak</span><span class="hbtns">'+(S.rol==="esnaf"?'<button class="out" data-a="xl" aria-label="Yazıyı büyüt">A+</button>':'')+'<button class="out" data-a="cikis">Çıkış ›</button></span></div>'+
     '<div class="who"><span class="rolchip">'+(S.rol==="esnaf"?"Esnaf":"Öğrenci")+'</span><small>Çırak dükkânınıza gelir</small></div></div>'+
     (S.rol==="esnaf"?'<div class="prog"><div class="bar">'+bar+'</div><div class="plab">Adım '+S.adim+'/4 · '+adimlar[S.adim-1]+'</div></div>':'');
 }
@@ -276,14 +326,17 @@ function viewEslesme(){
   var n = g.items.filter(function(i){ return kapsam(o, i.tur)>0; }).length;
   var secTurler = g.items.map(function(i){ return i.tur; });
   var tags = o.beceri.filter(function(b){ return secTurler.indexOf(b)>-1; }).map(function(b){ return '<span class="tag">'+KISA[b]+'</span>'; }).join("");
+  var yk = o.gecmis[0];
   var card = '<div class="card"><div class="row">'+avatar(o.id)+'<div style="flex:1"><b>'+esc(o.ad)+'</b><br><span style="font-size:12px;color:var(--mut)">'+esc(o.bolum)+' · '+esc(o.yer)+'</span></div><div class="score">%'+x.skor+'</div></div>'+
-    '<div style="margin:10px 0"><span class="tag ok">Öğrenci belgesi doğrulandı</span><span class="tag">★ '+o.puan+'</span>'+tags+'</div>'+
+    '<div style="margin:10px 0"><span class="tag ok">Kimlik doğrulandı</span><span class="tag ok">Öğrenci belgesi doğrulandı</span>'+tags+'</div>'+
     '<div class="kv"><span>Dükkânınıza uzaklık</span><b>'+o.km+' km</b></div>'+
     '<div class="kv"><span>İşlerin</span><b>'+n+'/'+g.items.length+' tanesini yapabiliyor</b></div>'+
-    '<div class="kv"><span>Ücret</span><b>'+tl(g.oneri)+'</b></div></div>';
+    '<div class="kv"><span>Puan ve geçmiş</span><b>★ '+o.puan+' · '+o.gecmis.length+' iş</b></div>'+
+    '<div class="kv"><span>Ücret</span><b>'+tl(g.oneri)+'</b></div>'+
+    '<div class="msg"><small>Örnek yorum (demo verisi)</small><br>“'+esc(yk.yorum)+'”</div></div>';
   var btns = '<div class="row"><button class="btn ghost" data-a="e_red" data-v="'+o.id+'">Reddet</button><button class="btn" data-a="e_kabul" data-v="'+o.id+'">Kabul et</button></div>';
   var sirada = list.length>1 ? '<div class="note" style="margin-top:12px">Sıradaki öğrenciler: '+list.slice(1).map(function(y){ return esc(y.o.ad); }).join(", ")+'</div>' : "";
-  return head+card+btns+sirada;
+  return head+card+btns+sirada+'<div style="height:12px"></div>'+guvence();
 }
 function viewTeslim(){
   var o = ogr(S.secili), g = S.g;
@@ -308,23 +361,60 @@ function viewTeslim(){
       ogrBlok += '<div class="card"><b>Hazırlanan örnek liste</b><table><tr><th>Kod</th><th>Başlık</th><th>Stok</th></tr>'+rows+'</table><div class="note">Başlıklar örnek veridir.</div></div>';
     }
   }
+  var puanBlok = "";
+  if(dur==="odendi"){
+    if(S.puanVerildi){
+      var et = ETIKETLER.filter(function(e){ return S.etiket[e[0]]; }).map(function(e){ return '<span class="tag">'+e[1]+'</span>'; }).join("");
+      puanBlok = '<div class="card"><b>Puanınız gönderildi</b><div class="price" style="font-size:26px">'+"★".repeat(S.puan)+'</div><div>'+et+'</div></div>';
+    } else {
+      puanBlok = '<div class="card"><b>Öğrenciyi puanlayın</b><div class="stars" style="margin:10px 0">'+[1,2,3,4,5].map(function(n){ return '<button class="star'+(S.puan>=n?' on':'')+'" data-a="yildiz" data-v="'+n+'" aria-label="'+n+' yıldız">★</button>'; }).join("")+'</div>'+
+        '<div style="margin-bottom:10px">'+ETIKETLER.map(function(e){ return '<button class="opt sm'+(S.etiket[e[0]]?' on':'')+'" style="display:inline-block;flex:none;margin:0 6px 6px 0;padding:8px 12px" data-a="etiket" data-v="'+e[0]+'">'+e[1]+'</button>'; }).join("")+'</div>'+
+        '<button class="btn" data-a="puangonder">Puanı gönder</button>'+(S.bilgi?'<div class="note" style="margin-top:8px">'+esc(S.bilgi)+'</div>':'')+'</div>';
+    }
+  }
   var act = "";
   if(dur==="planli") act = '<div class="msg">Ziyaret: '+esc(slotAd(S.slot))+'. Öğrenci dükkânınıza gelip işi sizinle birlikte yapacak.</div><button class="btn alt" data-a="o_teslim">Demo: öğrenci geldi, iş tamamlandı</button>';
   if(dur==="teslim") act = '<button class="btn alt" data-a="onayla">Onaylıyorum, ödemeyi serbest bırak</button>';
   if(dur==="odendi") act = '<div class="msg">İş tamamlandı. Bir sonraki iş 3–6 ay sonra, yine dükkânınızda.</div><button class="btn ghost" data-a="reset">Baştan dene</button>';
-  return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+act;
+  var guv = (dur==="eslesti"||dur==="planli") ? guvence() : "";
+  return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
 }
 function viewOgrenci(){
   var cur = ogr(S.secili || "elif");
+  var tab = S.ogTab || "isler";
+  var tabs = [["isler","İşlerim"],["kazanc","Kazancım"],["profil","Profilim"]];
+  var nav = '<div class="stabs">'+tabs.map(function(t){ return '<button class="stab'+(tab===t[0]?' on':'')+'" data-a="ogtab" data-v="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div>';
   var prof = '<div class="card"><div class="row">'+avatar(cur.id)+'<div style="flex:1"><b>'+cur.ad+'</b><br><span style="font-size:12px;color:var(--mut)">'+cur.bolum+' · '+cur.yer+'</span></div><span class="tag ok">Doğrulandı</span></div>'+
     '<div style="margin-top:8px">'+cur.beceri.map(function(b){return '<span class="tag">'+KISA[b]+'</span>';}).join("")+'</div></div>';
-  var dersRows = DERSLER.map(function(d){ return '<tr><td>'+esc(d.ad)+'</td><td>'+(d.b.length?d.b.map(function(b){return KISA[b];}).join(", "):"–")+'</td></tr>'; }).join("");
-  var tarama = '<div class="card"><div class="row"><b>Belge ve transkript</b><span class="tag ok">Yapay zekâ tarandı</span></div><div class="kv"><span>Öğrenci belgesi</span><b>Yüklendi, doğrulandı</b></div><div class="kv"><span>Transkript</span><b>Yüklendi</b></div>'+
-    (cur.id==="elif" ? '<table><tr><th>Ders</th><th>Uygun iş</th></tr>'+dersRows+'</table>' : '')+'</div>';
-  var body = '<h2>İşlerim</h2><p class="sub">Esnaf sizi kabul ettiğinde iş burada görünür. İşi esnafın dükkânında, onunla birlikte yaparsınız.</p>'+prof+tarama;
-  if(!S.g || !S.secili || S.adim<4){
-    return body+'<div class="msg">Henüz size atanmış iş yok. Esnaf bir öğrenciyi kabul ettiğinde burada görünür.</div>';
+  var kb = kazancBilgi(cur);
+  if(tab==="profil"){
+    var dersRows = DERSLER.map(function(d){ return '<tr><td>'+esc(d.ad)+'</td><td>'+(d.b.length?d.b.map(function(b){return KISA[b];}).join(", "):"–")+'</td></tr>'; }).join("");
+    var tarama = '<div class="card"><div class="row"><b>Belge ve transkript</b><span class="tag ok">Yapay zekâ tarandı</span></div><div class="kv"><span>Öğrenci belgesi</span><b>Yüklendi, doğrulandı</b></div><div class="kv"><span>Kimlik</span><b>Doğrulandı</b></div><div class="kv"><span>Transkript</span><b>Yüklendi</b></div>'+
+      (cur.id==="elif" ? '<table><tr><th>Ders</th><th>Uygun iş</th></tr>'+dersRows+'</table>' : '')+'</div>';
+    return nav+'<h2>Profilim</h2>'+prof+tarama+'<div class="card"><div class="kv"><span>Ortalama puan</span><b>★ '+cur.puan+'</b></div><div class="kv"><span>Tamamlanan iş</span><b>'+kb.n+'</b></div></div>';
   }
+  if(tab==="kazanc"){
+    var deney = Object.keys(kb.deney).map(function(k){ return '<span class="tag">'+KISA[k]+' · '+kb.deney[k]+' iş</span>'; }).join("");
+    var gecmis = cur.gecmis.map(function(g){ return '<div class="kv"><span><b style="color:var(--ink)">'+esc(g.is)+'</b><br><small style="color:var(--mut)">'+esc(g.yer)+' · ★ '+g.puan+'</small><br><small style="color:var(--mut)">“'+esc(g.yorum)+'”</small></span><b>'+tl(g.tutar)+'</b></div>'; }).join("");
+    var buis = "";
+    if(kb.cur!==null){
+      var et = S.puanVerildi ? ETIKETLER.filter(function(e){ return S.etiket[e[0]]; }).map(function(e){ return '<span class="tag">'+e[1]+'</span>'; }).join("") : "";
+      buis = '<div class="card green"><b>Yeni iş tamamlandı</b><div class="kv"><span>'+esc(S.g.ad)+'</span><b>'+tl(kb.cur)+'</b></div>'+
+        (S.puanVerildi?'<div class="kv"><span>Esnafın puanı</span><b>'+"★".repeat(S.puan)+'</b></div><div>'+et+'</div>':'')+
+        '<div class="note" style="text-align:left;margin-top:8px;color:rgba(255,255,255,.8)">Bu iş deneyim kaydınıza eklendi. CV\'nize ekleyebilirsiniz.</div></div>';
+    }
+    return nav+'<h2>Kazancım</h2>'+
+      '<div class="card peach"><div class="note">Toplam kazanç (komisyon sonrası)</div><div class="price" style="text-align:center">'+tl(kb.top)+'</div><div class="note">'+kb.n+' iş tamamlandı · ★ '+cur.puan+'</div></div>'+
+      buis+
+      '<div class="card"><b>Kazandığınız deneyim</b><div style="margin-top:8px">'+deney+'</div></div>'+
+      '<div class="card"><b>Geçmiş işler</b><div class="note" style="text-align:left">Örnek veriler (demo)</div>'+gecmis+'</div>';
+  }
+  // isler
+  var body = nav+'<h2>İşlerim</h2><p class="sub">Esnaf sizi kabul ettiğinde iş burada görünür. İşi esnafın dükkânında, onunla birlikte yaparsınız.</p>';
+  if(!S.g || !S.secili || S.adim<4){
+    return body+'<div class="msg">Henüz size atanmış iş yok. Esnaf bir öğrenciyi kabul ettiğinde burada görünür.</div>'+prof;
+  }
+  body += prof;
   var g = S.g;
   var kart = '<div class="card"><b>'+esc(g.ad)+'</b>'+g.items.map(function(i){ return '<div class="kv"><span>'+esc(i.ad)+'</span><b>'+(i.adet?i.adet+' ürün':'')+'</b></div>'; }).join("")+
     '<div class="kv"><span>Dükkâna uzaklık</span><b>'+cur.km+' km</b></div>'+
@@ -335,17 +425,19 @@ function viewOgrenci(){
   if(S.durum==="eslesti") act = '<div class="msg">Esnaf kabul etti. Ziyaret gününü seçmesini bekliyoruz.</div>';
   else if(S.durum==="planli") act = '<div class="msg">Ziyaret günü belli: '+esc(slotAd(S.slot))+'. Dükkâna gidip işi esnafla birlikte yapın, nasıl yapıldığını ona gösterin.</div><button class="btn alt" data-a="o_teslim">Dükkâna gittim, işi tamamladık</button>';
   else if(S.durum==="teslim") act = '<div class="msg">İş tamamlandı. Esnafın onayı bekleniyor.</div>';
-  else if(S.durum==="odendi") act = '<div class="msg">Ödeme geldi: '+tl(komisyon(S.fiyat).net)+' (komisyon: '+tl(komisyon(S.fiyat).kom)+').</div>';
+  else if(S.durum==="odendi") act = '<div class="msg">Ödeme geldi: '+tl(komisyon(S.fiyat).net)+' (komisyon: '+tl(komisyon(S.fiyat).kom)+'). İş deneyim kaydınıza eklendi.</div><button class="btn" data-a="ogtab" data-v="kazanc">Kazancımı gör</button>';
   return body+'<h2 style="font-size:20px">Size atanan iş</h2>'+kart+act;
 }
 function viewGiris(){
   return '<div class="hero"><div class="logo">Çırak</div><div class="who2">Çırak dükkânınıza gelir, birlikte dijitale taşırsınız.</div></div>'+
     '<div class="body"><h2>Nasıl devam edeceksiniz?</h2><p class="sub">Rolünüzü seçin, size uygun ekranı açalım.</p>'+
     '<button class="choice p" data-a="giris" data-v="esnaf"><span class="ic">'+IC_SHOP+'</span><span><b>Esnafım</b>Dijital işlerimi dükkânımda birlikte yapacak biri arıyorum.</span><span class="go">›</span></button>'+
-    '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button></div>'+
+    '<button class="choice w" data-a="giris" data-v="ogrenci"><span class="ic">'+IC_CAP+'</span><span><b>Öğrenciyim</b>Bölümüme uygun işleri esnafın dükkânında yapıp deneyim ve gelir kazanmak istiyorum.</span><span class="go">›</span></button>'+
+    '<button class="choice d" data-a="demo"><span class="ic">▶</span><span><b>Sunum demosu</b>Tüm akışı adım adım, tek tıkla gösterir.</span><span class="go">›</span></button></div>'+
     '<div class="demo">Hackathon MVP · örnek veriler</div>';
 }
 function render(){
+  $app.className = (S.giris && S.rol==="esnaf") ? ("big"+(S.xl?" xl":"")) : "";
   if(!S.giris){ $app.innerHTML = viewGiris(); return; }
   var ic = "";
   if(S.rol==="ogrenci") ic = viewOgrenci();
@@ -353,14 +445,46 @@ function render(){
   else if(S.adim===2) ic = viewGorev();
   else if(S.adim===3) ic = viewEslesme();
   else ic = viewTeslim();
-  $app.innerHTML = header()+'<div class="body">'+ic+'</div><div class="demo">Hackathon MVP · örnek veriler · <button class="reset" data-a="cikis">giriş ekranı</button> · <button class="reset" data-a="reset">sıfırla</button></div>';
+  $app.innerHTML = demoBar()+header()+'<div class="body">'+ic+'</div><div class="demo">Hackathon MVP · örnek veriler · <button class="reset" data-a="cikis">giriş ekranı</button> · <button class="reset" data-a="reset">sıfırla</button></div>';
 }
+function ilanOlustur(){
+  if(S.msg.trim()){ S.g = gorevKarti(S.msg); S.ozet = S.msg; S.teklif = S.g.oneri; S.adim = 2; }
+  else if(TURLER.some(function(t){ return S.secler[t[0]]; })){
+    var sec = TURLER.filter(function(t){ return S.secler[t[0]]; });
+    var gerek = sec.some(function(t){ return !PAKET[t[0]].sabit; });
+    if(gerek && !S.secAdet){ S.bilgi = "Kaç ürün olduğunu seçin."; }
+    else {
+      var its = sec.map(function(t){ return gorevKartiTA(t[0], S.secAdet||0); });
+      S.g = gorevPaket(its);
+      S.ozet = its.map(function(i){ return i.ad; }).join(", ")+" istiyorum"+(gerek?", "+S.secAdet+" ürün":"")+".";
+      S.teklif = S.g.oneri; S.adim = 2;
+    }
+  }
+  else { S.bilgi = "Önce bir iş seçin ya da kendi cümlenizi yazın."; }
+}
+function kabulEt(id){ S.secili = id; S.fiyat = S.g.oneri; S.durum = "eslesti"; S.adim = 4; S.slot = null; }
+function dEsnaf(){ S.rol = "esnaf"; if(S.secili) S.adim = 4; }
+function dOgr(){ S.rol = "ogrenci"; S.ogTab = "isler"; }
+var DEMO = [
+  {t:"Esnaf yazı yazmadan, sadece dokunarak ihtiyacını seçer. Ekran büyük ve sade.", go:null},
+  {t:"Esnaf birkaç seçimle ihtiyacını söyler. İlan yazmaz, başvuru okumaz.", go:function(){ S.secler = {katalog:true, sosyal:true}; S.secAdet = 40; S.msg = ""; ilanOlustur(); }},
+  {t:"Sistem işleri ve sabit toplam ücreti çıkarır. Öğrenci dükkâna gelecek.", go:function(){ S.adim = 3; S.durum = "yayinda"; }},
+  {t:"Sistem tek bir öğrenci önerir: bölüm, transkript, yakınlık ve puana göre. Esnaf kabul eder ya da reddeder.", go:function(){ kabulEt(eslestir(S.g,0,S.red)[0].o.id); }},
+  {t:"Esnaf öğrencinin geleceği günü seçer. Ödeme uygulamada emanette durur.", go:function(){ S.slot = "hs"; S.durum = "planli"; }},
+  {t:"Ziyaret planlandı. Şimdi öğrencinin ekranına geçiyoruz.", go:function(){ dOgr(); }},
+  {t:"Öğrenci işi kendi ekranında görür: gün, ücret ve komisyon sonrası kazancı.", go:function(){ S.durum = "teslim"; }},
+  {t:"Öğrenci dükkânda işi esnafla birlikte tamamlar. Esnafa dönüyoruz.", go:function(){ dEsnaf(); }},
+  {t:"Esnaf işi onaylar. Ödeme serbest kalır, %15 komisyon platformda kalır.", go:function(){ S.durum = "odendi"; }},
+  {t:"Esnaf öğrenciyi puanlar. Ayrıca işin nasıl yapıldığını öğrenmiş olur.", go:function(){ S.puan = 5; S.etiket = {zaman:true, anlatti:true}; S.puanVerildi = true; }},
+  {t:"Öğrenci kazancını, deneyimini ve aldığı puanı görür. Demo bitti.", go:function(){ dOgr(); S.ogTab = "kazanc"; }}
+];
 function ilerle(){ if(S.secili){ S.adim = 4; } }
 document.addEventListener("click", function(ev){
   var el = ev.target.closest("[data-a]"); if(!el) return;
   var a = el.getAttribute("data-a"), v = el.getAttribute("data-v");
   var ta = document.getElementById("msg"); if(ta) S.msg = ta.value;
   S.bilgi = (a==="mik"?S.bilgi:"");
+  if(a==="giris"||a==="cikis"||a==="reset") S.demo = -1;
   if(a==="giris"){ S.giris = true; S.rol = v; if(v==="esnaf" && S.secili) S.adim = 4; }
   else if(a==="cikis"){ S.giris = false; }
   else if(a==="rol"){ S.rol = v; if(v==="esnaf" && S.secili) S.adim = 4; }
@@ -376,21 +500,7 @@ document.addEventListener("click", function(ev){
       r.start(); S.bilgi = "Dinliyorum...";
     }catch(err){ S.bilgi = "Bu önizlemede mikrofon kapalı. Yazın ya da örnek seçin."; }
   }
-  else if(a==="gonder"){
-    if(S.msg.trim()){ S.g = gorevKarti(S.msg); S.ozet = S.msg; S.teklif = S.g.oneri; S.adim = 2; }
-    else if(TURLER.some(function(t){ return S.secler[t[0]]; })){
-      var sec = TURLER.filter(function(t){ return S.secler[t[0]]; });
-      var gerek = sec.some(function(t){ return !PAKET[t[0]].sabit; });
-      if(gerek && !S.secAdet){ S.bilgi = "Kaç ürün olduğunu seçin."; }
-      else {
-        var its = sec.map(function(t){ return gorevKartiTA(t[0], S.secAdet||0); });
-        S.g = gorevPaket(its);
-        S.ozet = its.map(function(i){ return i.ad; }).join(", ")+" istiyorum"+(gerek?", "+S.secAdet+" ürün":"")+".";
-        S.teklif = S.g.oneri; S.adim = 2;
-      }
-    }
-    else { S.bilgi = "Önce bir iş seçin ya da kendi cümlenizi yazın."; }
-  }
+  else if(a==="gonder"){ ilanOlustur(); }
   else if(a==="geri1"){ S.adim = 1; }
   else if(a==="yayinla"){ S.adim = 3; S.durum = "yayinda"; S.karsi = {}; }
   else if(a==="e_kabul"){ S.secili = v; S.fiyat = S.g.oneri; S.durum = "eslesti"; S.adim = 4; S.slot = null; }
@@ -406,6 +516,14 @@ document.addEventListener("click", function(ev){
   else if(a==="o_teslim"){ if(S.durum==="planli") S.durum = "teslim"; }
   else if(a==="onayla"){ S.durum = "odendi"; }
   else if(a==="reset"){ S = yeni(); resetOgr(); }
+  else if(a==="xl"){ S.xl = !S.xl; }
+  else if(a==="ogtab"){ S.ogTab = v; }
+  else if(a==="yildiz"){ S.puan = +v; }
+  else if(a==="etiket"){ S.etiket[v] = !S.etiket[v]; }
+  else if(a==="puangonder"){ if(!S.puan){ S.bilgi = "Önce yıldız seçin."; } else { S.puanVerildi = true; } }
+  else if(a==="demo"){ S = yeni(); S.giris = true; S.demo = 0; S.rol = "esnaf"; }
+  else if(a==="dsonraki"){ if(S.demo<DEMO.length-1){ S.demo++; var gd = DEMO[S.demo].go; if(gd) gd(); } }
+  else if(a==="dbitir"){ S = yeni(); }
   render();
 });
 render();
