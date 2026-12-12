@@ -437,7 +437,7 @@ function viewTeslim(){
   var act = "";
   if(dur==="planli") act = '<div class="msg">Ziyaret: '+esc(slotAd(S.slot))+'. Öğrenci dükkânınıza gelip işi sizinle birlikte yapacak.</div><button class="btn alt" data-a="o_teslim">Demo: öğrenci geldi, iş tamamlandı</button>';
   if(dur==="teslim") act = '<button class="btn alt" data-a="onayla">Onaylıyorum, ödemeyi serbest bırak</button>';
-  if(dur==="odendi") act = '<div class="msg">İş tamamlandı. Bir sonraki iş 3–6 ay sonra, yine dükkânınızda.</div><button class="btn ghost" data-a="reset">Baştan dene</button>';
+  if(dur==="odendi") act = '<div class="msg">İş tamamlandı. Bir sonraki iş 3–6 ay sonra, yine dükkânınızda.</div>';
   var guv = "";
   if(dur==="odendi" && S.oVerildi) guv = '<div class="card"><b>Öğrenci sizi puanladı</b><div class="price" style="font-size:26px">'+"★".repeat(S.oPuan)+'</div><div>'+OETIKETLER.filter(function(e){ return S.oEtiket[e[0]]; }).map(function(e){ return '<span class="tag">'+e[1]+'</span>'; }).join("")+'</div></div>';
   return '<h2>Ziyaret ve iş durumu</h2>'+s1+'<div class="card">'+tl_+'</div>'+slotBlok+ogrBlok+odeme+puanBlok+guv+act;
@@ -578,7 +578,7 @@ function render(){
   else if(S.adim===2) ic = viewGorev();
   else if(S.adim===3) ic = viewEslesme();
   else ic = viewTeslim();
-  $app.innerHTML = header()+'<div class="body">'+ic+'</div>';
+  $app.innerHTML = header()+'<div class="body">'+ic+'<button class="btn ghost" style="margin-top:18px" data-a="reset">Sıfırla, baştan başla</button></div>';
 }
 function ilanOlustur(){
   if(S.msg.trim()){ S.g = gorevKarti(S.msg); S.ozet = S.msg; S.teklif = S.g.oneri; S.adim = 2; }
