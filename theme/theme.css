@@ -1,0 +1,18 @@
+/* Çırak tema değişkenleri. Her çatıda (web, React Native web, Capacitor) kullanılabilir. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Pinyon+Script&display=swap");
+
+:root {
+  --bg: #0B0908;
+  --surf: rgba(255, 255, 255, 0.06);
+  --ink: #F4E6DA;
+  --mut: #B3A296;
+  --line: rgba(253, 213, 176, 0.22);
+  --acc: #32594F;      /* koyu yeşil */
+  --acc2: #FDD5B0;     /* şeftali */
+  --coral: #FF747D;    /* mercan */
+  --black: #050505;
+  --warn: rgba(255, 116, 125, 0.12);
+  --radius: 2px;       /* köşeli tasarım */
+  --head: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
+}

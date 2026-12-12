@@ -1,0 +1,45 @@
+{
+  "name": "Çırak koyu tema",
+  "description": "Uygulamanın renk, yazı tipi ve ölçü değerleri. Kaynak: index.html içindeki :root bloğu.",
+  "colors": {
+    "background": "#0B0908",
+    "surface": "rgba(255,255,255,0.06)",
+    "text": "#F4E6DA",
+    "textMuted": "#B3A296",
+    "border": "rgba(253,213,176,0.22)",
+    "primary": "#FDD5B0",
+    "secondary": "#32594F",
+    "accent": "#FF747D",
+    "black": "#050505",
+    "onPrimary": "#050505",
+    "onSecondary": "#FFFFFF",
+    "warnBackground": "rgba(255,116,125,0.12)"
+  },
+  "palette": {
+    "black": "#050505",
+    "coral": "#FF747D",
+    "peach": "#FDD5B0",
+    "green": "#32594F"
+  },
+  "radius": {
+    "default": 2,
+    "full": 0
+  },
+  "fonts": {
+    "heading": "Bricolage Grotesque",
+    "script": "Pinyon Script",
+    "body": "system-ui"
+  },
+  "spacing": {
+    "screenPadding": 18,
+    "cardPadding": 14,
+    "gap": 8
+  },
+  "usage": {
+    "primaryButton": "background primary, text onPrimary",
+    "secondaryButton": "background secondary, text onSecondary",
+    "dangerOutline": "border and text accent",
+    "selectedOption": "background secondary, left border primary",
+    "progress": "accent"
+  }
+}
